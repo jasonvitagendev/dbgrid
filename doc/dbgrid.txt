@@ -219,7 +219,8 @@ Results pane ~
   \w          toggle truncation      \s          sort by column
   \f          filter rows            \d          diff vs previous run
   \h          sparkline (live cells)
-  \yc \yr \ya \yi \yp   yank value / row JSON / CSV / row INSERT / plan
+  \yc \yr \ya \ym \yi \yp   yank value / row JSON / CSV / markdown
+                        table / row INSERT / plan
   \a          ask about the query and its result (|dbgrid-review|)
   \k          relations of the table (under the cursor in the schema
               document, else the table the cell reads)
@@ -675,7 +676,7 @@ Backends      `\x` on a row with a pid column (`pid`, `blocking_pid`,
               and re-runs the cell. PostgreSQL only.
 Columns       `\c` hides the column under the cursor, `\C` shows hidden
               ones again (a picker; `:Dbgrid columns show all`). Remembered
-              per cell; `\ya` yanks the visible columns.
+              per cell; `\ya` and `\ym` yank the visible columns.
 Chart         `\g` draws the numeric column under the cursor (else the
               first numeric one) by the first text column as horizontal
               bars; sort and filter apply. `:Dbgrid chart value by label`

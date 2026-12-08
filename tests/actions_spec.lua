@@ -320,6 +320,8 @@ H.describe("results pane actions", function()
     H.eq({ c.col, c.vcol, c.column }, { 3, 2, "note" })
     results.yank_csv(s)
     H.eq(vim.fn.getreg('"'), "plan,note\nfree,x\npro,\nteam,y\n")
+    results.yank_md(s)
+    H.eq(vim.fn.getreg('"'), "| plan | note |\n| --- | --- |\n| free | x |\n| pro | NULL |\n| team | y |\n")
     -- switching cells and back keeps the hidden set
     results.show(s, "c2")
     results.show(s, "c1")

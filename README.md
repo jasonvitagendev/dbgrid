@@ -619,7 +619,7 @@ Results pane:
 | `\x` | cancel or terminate the backend on this row (`pid` column) |
 | `\c` / `\C` | hide the column under the cursor / show hidden columns |
 | `\g` | toggle the bar chart of the result |
-| `\yc` / `\yr` / `\ya` / `\yi` / `\yp` | yank value / row as JSON / result as CSV / row as INSERT / plan JSON |
+| `\yc` / `\yr` / `\ya` / `\ym` / `\yi` / `\yp` | yank value / row as JSON / result as CSV / result as a markdown table / row as INSERT / plan JSON |
 | `\k` | foreign-key relations of the table under the cursor (schema document) or of the table the cell reads |
 | `\a` | ask the agent about the query and the result (again for a follow-up) |
 | `<Tab>` / `<S-Tab>` | next / previous column (next / previous row in record view) |

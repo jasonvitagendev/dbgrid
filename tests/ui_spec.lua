@@ -300,6 +300,8 @@ H.describe("notebook ui", function()
     H.matches(vim.fn.getreg('"'), "^INSERT INTO users %(id, email%) VALUES %('4', 'user4@example.com'%);$")
     results.yank_csv(s)
     H.matches(vim.fn.getreg('"'), "^id,email\n4,user4@example.com\n")
+    results.yank_md(s)
+    H.eq(vim.fn.getreg('"'), "| id | email |\n| --- | --- |\n| 4 | user4@example.com |\n")
   end)
 
   H.it("completes columns from the schema", function()

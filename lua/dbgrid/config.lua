@@ -315,6 +315,7 @@ M.defaults = {
       yank_cell = "<localleader>yc",
       yank_row_json = "<localleader>yr",
       yank_csv = "<localleader>ya",
+      yank_md = "<localleader>ym",
       yank_insert = "<localleader>yi",
       ask = "<localleader>a",
       yank_plan = "<localleader>yp",

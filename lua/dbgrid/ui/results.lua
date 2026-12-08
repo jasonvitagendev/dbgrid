@@ -1852,6 +1852,15 @@ function M.yank_csv(s)
 end
 
 ---@param s dbgrid.State
+function M.yank_md(s)
+  local names, rows = visible_table(s)
+  if not names then
+    return
+  end
+  yank(table.concat(util.md_table(names, rows), "\n") .. "\n", #rows .. " rows as a markdown table")
+end
+
+---@param s dbgrid.State
 function M.yank_insert(s)
   local c = M.cell_at_cursor(s)
   if not c then
@@ -2466,6 +2475,9 @@ function M.attach(s)
   map(buf, k.yank_csv, function()
     M.yank_csv(s)
   end, "yank result as CSV")
+  map(buf, k.yank_md, function()
+    M.yank_md(s)
+  end, "yank result as a markdown table")
   map(buf, k.yank_insert, function()
     M.yank_insert(s)
   end, "yank row as INSERT")
