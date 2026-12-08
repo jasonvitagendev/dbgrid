@@ -1805,8 +1805,10 @@ function M.yank_row_json(s)
   yank(pretty, "row as JSON")
 end
 
+---The visible columns and the shown rows (sort and filter applied) of the result under the cursor.
 ---@param s dbgrid.State
-function M.yank_csv(s)
+---@return string[]?, any[][]?
+local function visible_table(s)
   local result = current_result(s)
   if not result then
     return
@@ -1817,20 +1819,36 @@ function M.yank_csv(s)
     return
   end
   local cols = M.visible_columns(s.view, entry)
-  local names = {}
+  local names, rows = {}, {}
   for k, j in ipairs(cols) do
-    names[k] = util.csv_escape(entry.set.columns[j])
+    names[k] = entry.set.columns[j]
   end
-  local out = { table.concat(names, ",") }
   for _, row in ipairs(M.display_rows(s, entry)) do
     local vals = {}
     for k, j in ipairs(cols) do
-      local v = row[j]
+      vals[k] = row[j]
+    end
+    rows[#rows + 1] = vals
+  end
+  return names, rows
+end
+
+---@param s dbgrid.State
+function M.yank_csv(s)
+  local names, rows = visible_table(s)
+  if not names then
+    return
+  end
+  local out = { table.concat(vim.tbl_map(util.csv_escape, names), ",") }
+  for _, row in ipairs(rows) do
+    local vals = {}
+    for k = 1, #names do
+      local v = row[k]
       vals[k] = (v == vim.NIL or v == nil) and "" or util.csv_escape(tostring(v))
     end
     out[#out + 1] = table.concat(vals, ",")
   end
-  yank(table.concat(out, "\n") .. "\n", (#out - 1) .. " rows as CSV")
+  yank(table.concat(out, "\n") .. "\n", #rows .. " rows as CSV")
 end
 
 ---@param s dbgrid.State

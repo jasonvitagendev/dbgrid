@@ -9,25 +9,9 @@ local M = {}
 ---@param max_rows integer
 ---@return string[]
 local function table_lines(set, max_rows)
-  local out = {}
-  local function cell(v)
-    if v == vim.NIL or v == nil then
-      return "NULL"
-    end
-    return (tostring(v):gsub("|", "\\|"):gsub("\r?\n", " "))
-  end
-  out[#out + 1] = "| " .. table.concat(vim.tbl_map(cell, set.columns), " | ") .. " |"
-  out[#out + 1] = "|" .. string.rep(" --- |", #set.columns)
-  for i, row in ipairs(set.rows) do
-    if i > max_rows then
-      out[#out + 1] = string.format("| … %d more rows |", (set.row_count or #set.rows) - max_rows)
-      break
-    end
-    local vals = {}
-    for j = 1, #set.columns do
-      vals[j] = cell(row[j])
-    end
-    out[#out + 1] = "| " .. table.concat(vals, " | ") .. " |"
+  local out = util.md_table(set.columns, vim.list_slice(set.rows, 1, max_rows))
+  if #set.rows > max_rows then
+    out[#out + 1] = string.format("| … %d more rows |", (set.row_count or #set.rows) - max_rows)
   end
   if #set.rows == 0 then
     out[#out + 1] = "_(no rows)_"

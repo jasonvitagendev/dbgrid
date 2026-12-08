@@ -367,6 +367,29 @@ function M.csv_escape(v)
   return v
 end
 
+---A markdown table: NULL for nil, pipes escaped, newlines flattened.
+---@param columns string[]
+---@param rows any[][]
+---@return string[]
+function M.md_table(columns, rows)
+  local function cell(v)
+    if v == vim.NIL or v == nil then
+      return "NULL"
+    end
+    return (tostring(v):gsub("|", "\\|"):gsub("\r?\n", " "))
+  end
+  local out = { "| " .. table.concat(vim.tbl_map(cell, columns), " | ") .. " |" }
+  out[2] = "|" .. string.rep(" --- |", #columns)
+  for _, row in ipairs(rows) do
+    local vals = {}
+    for j = 1, #columns do
+      vals[j] = cell(row[j])
+    end
+    out[#out + 1] = "| " .. table.concat(vals, " | ") .. " |"
+  end
+  return out
+end
+
 ---SQL literal quoting for INSERT export.
 ---@param v string|nil
 function M.sql_literal(v)

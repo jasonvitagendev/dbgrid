@@ -117,6 +117,14 @@ H.describe("sql helpers", function()
     H.eq(sqlmod.strip_limit(lsql, 5), "select * from users for update")
     H.eq(sqlmod.strip_limit("select 1", 5), nil)
   end)
+  H.it("renders a markdown table that survives pipes, newlines and NULLs", function()
+    H.eq(util.md_table({ "a|b", "c" }, { { "x|y", "line1\nline2" }, { vim.NIL, 3 } }), {
+      "| a\\|b | c |",
+      "| --- | --- |",
+      "| x\\|y | line1 line2 |",
+      "| NULL | 3 |",
+    })
+  end)
 end)
 
 H.describe("follow", function()
